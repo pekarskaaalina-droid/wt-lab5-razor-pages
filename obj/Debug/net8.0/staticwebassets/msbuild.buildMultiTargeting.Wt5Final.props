@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/Wt5Final.props" />
+</Project>

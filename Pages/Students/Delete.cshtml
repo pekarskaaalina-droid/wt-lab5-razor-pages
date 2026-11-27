@@ -1,0 +1,19 @@
+@page
+@model Wt5Final.Pages.Students.DeleteModel
+<div class="container mt-4">
+    <div class="card shadow col-md-6 mx-auto border-danger">
+        <div class="card-header bg-danger text-white"><h4 class="mb-0">Удаление студента</h4></div>
+        <div class="card-body text-center py-4">
+            @if (Model.Student != null)
+            {
+                <h5 class="mb-3">Вы уверены, что хотите удалить студента?</h5>
+                <p class="fs-4 fw-bold text-danger">@Model.Student.FullName</p>
+                <form method="post" class="mt-4">
+                    <input type="hidden" name="id" value="@Model.Student.Id" />
+                    <button type="submit" class="btn btn-danger px-4 me-2">Да, удалить</button>
+                    <a asp-page="/Students/Index" class="btn btn-secondary px-4">Отмена</a>
+                </form>
+            }
+        </div>
+    </div>
+</div>

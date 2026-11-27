@@ -1,0 +1,29 @@
+@page
+@model Wt5Final.Pages.Students.IndexModel
+<div class="container mt-4">
+    <h2 class="mb-4 text-danger fw-bold">Каталог студентов</h2>
+    <div class="row">
+        @foreach (var student in Model.Students)
+        {
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="card shadow rounded h-100 border-0">
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <i class="bi bi-person-circle text-danger" style="font-size: 4rem;"></i>
+                        </div>
+                        <h5 class="card-title text-center">@student.FullName</h5>
+                        <p class="text-center">
+                            <span class="badge bg-secondary">@student.Group</span>
+                            @if (student.IsActive) { <span class="badge bg-success">Активен</span> } else { <span class="badge bg-danger">Неактивен</span> }
+                        </p>
+                        <p class="fw-bold text-center">Средний балл: @student.AverageGrade</p>
+                        <div class="text-center mt-3">
+                            <a asp-page="/Students/Details" asp-route-id="@student.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-eye"></i> Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <a asp-page="/Students/Create" class="btn btn-danger mt-3"><i class="bi bi-plus-circle"></i> Добавить студента</a>
+</div>
